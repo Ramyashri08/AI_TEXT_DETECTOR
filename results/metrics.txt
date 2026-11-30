@@ -1,0 +1,84 @@
+AI TEXT DETECTION - EXPERIMENT REPORT
+============================================================
+All numbers were computed by the program on unseen test texts (AI = positive class).
+Modified AI texts come from data/modified_ai_text.csv if it exists, otherwise from src/robustness.py.
+
+Documents per split (original texts):
+label   ai  human
+split            
+test    60     60
+train  279    280
+val     61     60
+
+Modified AI texts per split and type:
+split       test  train  val
+variant                     
+human_edit    60    277   61
+paraphrase    60    279   61
+shortened     60    279   61
+
+Test set sizes: original=120, modified (all types)=120, modified: human_edit=120, modified: paraphrase=120, modified: shortened=120
+
+ROBUSTNESS TABLE
+------------------------------------------------------------
+                                  Model  Training  Original F1  Modified F1  Modified AI recall  F1 drop
+             TF-IDF + LogReg (baseline)     clean        0.992        0.975               0.967    0.017
+             TF-IDF + LogReg (baseline) augmented        0.984        0.984               1.000    0.000
+                     TF-IDF + LinearSVM     clean        0.992        0.966               0.950    0.026
+                     TF-IDF + LinearSVM augmented        0.984        0.975               0.983    0.008
+TF-IDF + Linguistic + LogReg (proposed)     clean        0.967        0.967               0.967    0.000
+TF-IDF + Linguistic + LogReg (proposed) augmented        0.967        0.959               0.967    0.009
+
+F1 PER MODIFICATION TYPE
+------------------------------------------------------------
+                                  model  training  modified: human_edit  modified: paraphrase  modified: shortened
+                     TF-IDF + LinearSVM augmented                 0.984                 0.984                0.958
+                     TF-IDF + LinearSVM     clean                 0.992                 0.983                0.957
+TF-IDF + Linguistic + LogReg (proposed) augmented                 0.976                 0.959                0.950
+TF-IDF + Linguistic + LogReg (proposed)     clean                 0.975                 0.958                0.931
+             TF-IDF + LogReg (baseline) augmented                 0.984                 0.984                0.967
+             TF-IDF + LogReg (baseline)     clean                 0.992                 0.992                0.948
+
+MODEL COMPARISON - ORIGINAL TEST SET
+------------------------------------------------------------
+                                  Model  Training  Accuracy  Precision  Recall    F1  ROC-AUC
+             TF-IDF + LogReg (baseline)     clean     0.992      0.984   1.000 0.992    1.000
+             TF-IDF + LogReg (baseline) augmented     0.983      0.968   1.000 0.984    1.000
+                     TF-IDF + LinearSVM     clean     0.992      0.984   1.000 0.992    1.000
+                     TF-IDF + LinearSVM augmented     0.983      0.968   1.000 0.984    0.999
+TF-IDF + Linguistic + LogReg (proposed)     clean     0.967      0.967   0.967 0.967    0.998
+TF-IDF + Linguistic + LogReg (proposed) augmented     0.967      0.952   0.983 0.967    0.999
+
+MODEL COMPARISON - MODIFIED TEST SET
+------------------------------------------------------------
+                                  Model  Training  Accuracy  Precision  Recall    F1  ROC-AUC
+             TF-IDF + LogReg (baseline)     clean     0.975      0.983   0.967 0.975    0.998
+             TF-IDF + LogReg (baseline) augmented     0.983      0.968   1.000 0.984    1.000
+                     TF-IDF + LinearSVM     clean     0.967      0.983   0.950 0.966    0.998
+                     TF-IDF + LinearSVM augmented     0.975      0.967   0.983 0.975    0.997
+TF-IDF + Linguistic + LogReg (proposed)     clean     0.967      0.967   0.967 0.967    0.989
+TF-IDF + Linguistic + LogReg (proposed) augmented     0.958      0.951   0.967 0.959    0.995
+
+MEAN LINGUISTIC FEATURES (training texts, original only)
+------------------------------------------------------------
+label                      ai   human
+word_count            87.4158 83.5607
+sentence_count         6.2007  6.6000
+avg_sentence_len      14.1790 12.8771
+sentence_len_var       5.1841 14.2983
+avg_word_len           6.2392  4.9208
+vocab_richness         0.6556  0.6784
+stopword_ratio         0.3232  0.4137
+punctuation_ratio      0.0207  0.0288
+comma_ratio            0.0101  0.0101
+question_ratio         0.0001  0.0005
+exclamation_ratio      0.0001  0.0010
+digit_ratio            0.0001  0.0010
+uppercase_ratio        0.0121  0.0221
+repeated_word_ratio    0.2734  0.2821
+repeated_bigram_ratio  0.1720  0.1651
+
+NOTES
+- The models give probabilities, not proof of who wrote a text.
+- Modified texts from robustness.py are simple rule based edits, not a real paraphrasing model.
+- On a small or fake dataset these numbers only show that the code runs.

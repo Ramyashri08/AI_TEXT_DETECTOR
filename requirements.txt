@@ -1,0 +1,13 @@
+# Core libraries (all CPU-only, work on an ordinary laptop)
+pandas>=1.5
+numpy>=1.23
+scikit-learn>=1.2
+nltk>=3.8
+matplotlib>=3.6
+seaborn>=0.12
+joblib>=1.2
+
+# Optional (NOT needed to run the project)
+# xgboost
+# shap
+streamlit>=1.30
